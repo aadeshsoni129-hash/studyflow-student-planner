@@ -1,0 +1,8 @@
+# Generated deployment output and local tooling
+dist/
+*.zip
+*.tar.gz
+node_modules/
+.DS_Store
+Thumbs.db
+.sites-local/

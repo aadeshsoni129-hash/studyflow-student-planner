@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Plan your study tasks, track your progress, and make time for focused learning with StudyFlow.">
+  <meta name="theme-color" content="#173c32">
+  <title>StudyFlow | Your space to make progress</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23173c32'/%3E%3Cpath d='m17 33 10 10 21-23' fill='none' stroke='%23c4ee94' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="m3 6 2 2 3-4M11 6h10M3 15l2 2 3-4M11 15h10M11 20h7"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5v16M12 5C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 1Z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></symbol>
+  </svg>
+
+  <aside class="sidebar">
+    <a href="#overview" class="brand" aria-label="StudyFlow home"><span class="brand-mark"><svg class="icon"><use href="#i-check"/></svg></span>StudyFlow<span class="brand-dot">.</span></a>
+    <p class="sidebar-label">YOUR WORKSPACE</p>
+    <nav class="nav" aria-label="Main navigation">
+      <a class="nav-link active" href="#overview"><svg class="icon"><use href="#i-grid"/></svg>Overview</a>
+      <a class="nav-link" href="#planner"><svg class="icon"><use href="#i-list"/></svg>My planner<span id="nav-count" class="nav-count">0</span></a>
+      <a class="nav-link" href="#focus"><svg class="icon"><use href="#i-clock"/></svg>Focus room</a>
+    </nav>
+    <div class="sidebar-note"><span class="note-icon">✦</span><h3>Small steps. Big things.</h3><p>You don't need to do it all. Just take the next step.</p><button class="text-button" id="about-button">About this project</button></div>
+    <div class="sidebar-bottom"><span class="avatar">S</span><div><strong>Student workspace</strong><span>Your goals, your pace</span></div></div>
+  </aside>
+
+  <main id="main" class="main">
+    <header class="topbar" id="overview"><div><span class="eyebrow">LET'S MAKE ROOM FOR LEARNING</span><h1>Your study space</h1></div><div class="date-pill"><svg class="icon"><use href="#i-sun"/></svg><time id="today-date"></time></div></header>
+    <p id="storage-warning" class="storage-warning" role="status" hidden>Browser storage is unavailable. Your changes will last for this visit only.</p>
+
+    <section class="hero" aria-label="Your progress">
+      <div class="hero-copy"><span class="hero-tag"><span></span>A FRESH START, EVERY DAY</span><h2>A little focus.<br>A lot of <em>progress.</em></h2><p>Clear your mind. Plan your priorities.<br>Make your next study session count.</p><button class="button lime" data-add-task><svg class="icon"><use href="#i-plus"/></svg>Plan a task</button></div>
+      <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><span class="art-star star-one">✦</span><span class="art-star star-two">✧</span><div class="progress-disc"><svg viewBox="0 0 160 160"><circle class="ring-track" cx="80" cy="80" r="68"/><circle id="hero-ring" class="ring-fill" cx="80" cy="80" r="68"/></svg><div><strong id="hero-percent">0%</strong><span>of your plan complete</span></div></div><span class="floating-note"><svg class="icon"><use href="#i-check"/></svg>One task at a time</span></div>
+    </section>
+
+    <section class="stats" aria-label="Study statistics">
+      <article class="stat-card"><span class="stat-icon mint"><svg class="icon"><use href="#i-book"/></svg></span><div><span>Total tasks</span><strong id="total-count">0</strong></div><span class="stat-caption">In your planner</span></article>
+      <article class="stat-card"><span class="stat-icon lavender"><svg class="icon"><use href="#i-check"/></svg></span><div><span>Completed</span><strong id="done-count">0</strong></div><span id="done-caption" class="stat-caption">Keep going</span></article>
+      <article class="stat-card"><span class="stat-icon peach"><svg class="icon"><use href="#i-clock"/></svg></span><div><span>Focus time</span><strong><span id="focus-minutes">0</span><small> min</small></strong></div><span class="stat-caption">Completed sessions</span></article>
+    </section>
+
+    <div class="workspace-grid">
+      <section class="panel planner" id="planner" aria-labelledby="planner-heading">
+        <div class="section-heading"><div><span class="eyebrow">MAKE A LITTLE PLAN</span><h2 id="planner-heading">My tasks <span id="sample-badge" class="sample-badge">Sample plan</span></h2></div><button class="button dark small" data-add-task><svg class="icon"><use href="#i-plus"/></svg>Add task</button></div>
+        <div class="filter-row"><div class="tabs" role="group" aria-label="Task status"><button class="tab active" data-filter="all" aria-pressed="true">All tasks</button><button class="tab" data-filter="pending" aria-pressed="false">To do</button><button class="tab" data-filter="done" aria-pressed="false">Done</button></div><label class="subject-filter"><span class="sr-only">Filter by subject</span><select id="subject-filter"><option value="all">All subjects</option><option>Frontend</option><option>DSA</option><option>OOPM</option><option>Mathematics</option><option>Other</option></select></label></div>
+        <label class="search-box"><svg class="icon"><use href="#i-search"/></svg><span class="sr-only">Search tasks</span><input id="search" type="search" placeholder="Find a task..." maxlength="120"></label>
+        <ul id="task-list" class="task-list" aria-label="Study tasks"></ul>
+        <div id="empty-state" class="empty-state" hidden><span class="empty-icon"><svg class="icon"><use href="#i-list"/></svg></span><h3 id="empty-title">A little space for your next goal</h3><p id="empty-description">Add your first task and start making progress.</p></div>
+        <div class="planner-footer"><span id="task-summary" aria-live="polite">Your plan is ready.</span><button id="clear-done" class="text-button" disabled>Clear completed</button></div>
+      </section>
+
+      <section class="panel focus-panel" id="focus" aria-labelledby="focus-heading">
+        <div class="section-heading"><div><span class="eyebrow">ONE THING AT A TIME</span><h2 id="focus-heading">Focus room</h2></div><svg class="icon muted"><use href="#i-clock"/></svg></div>
+        <div class="timer-tabs" role="group" aria-label="Timer mode"><button class="active" data-mode="focus" aria-pressed="true">Focus</button><button data-mode="break" aria-pressed="false">Short break</button></div>
+        <div class="timer-face"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="timer-track" cx="100" cy="100" r="90"/><circle id="timer-ring" cx="100" cy="100" r="90"/></svg><div><span id="timer-label">TIME TO FOCUS</span><strong id="timer-display" role="timer" aria-label="25 minutes remaining">25:00</strong><span id="timer-status">One task. Your full attention.</span></div></div>
+        <div class="timer-actions"><button class="button dark" id="timer-toggle">Start focus</button><button class="icon-button reset-button" id="timer-reset" aria-label="Reset timer"><svg class="icon"><use href="#i-reset"/></svg></button></div>
+        <label class="duration-label" for="focus-duration">Focus duration<select id="focus-duration"><option value="15">15 minutes</option><option value="25" selected>25 minutes</option><option value="45">45 minutes</option></select></label>
+        <p class="focus-footnote"><span id="session-count">0</span> focus sessions completed <span class="tiny-leaf">✦</span></p>
+      </section>
+    </div>
+
+    <section class="panel subjects-panel" aria-labelledby="subjects-heading"><div class="section-heading"><div><span class="eyebrow">THE BIGGER PICTURE</span><h2 id="subjects-heading">Your subjects</h2></div><span class="secondary-text">Progress, one subject at a time</span></div><div id="subjects-grid" class="subjects-grid"></div></section>
+    <footer class="footer"><span>Made for a calmer kind of productive.</span><button id="footer-about" class="text-button">About StudyFlow</button><span>HTML · CSS · JavaScript</span></footer>
+  </main>
+
+  <dialog id="task-dialog" class="dialog"><form id="task-form"><div class="dialog-heading"><div><span class="eyebrow">YOUR NEXT SMALL STEP</span><h2>Add a study task</h2></div><button class="close-button" type="button" data-close="task-dialog" aria-label="Close add task dialog">×</button></div><label for="task-title">What will you work on?</label><input id="task-title" name="title" placeholder="e.g. Practice JavaScript arrays" maxlength="100" required autocomplete="off"><div class="form-grid"><div><label for="task-subject">Subject</label><select id="task-subject" name="subject"><option>Frontend</option><option>DSA</option><option>OOPM</option><option>Mathematics</option><option>Other</option></select></div><div><label for="task-due">Due date</label><input id="task-due" name="due" type="date" required></div></div><label for="task-priority">Priority</label><select id="task-priority" name="priority"><option value="normal">Normal priority</option><option value="high">High priority</option></select><p class="form-hint">Small, specific tasks are easier to finish.</p><button class="button dark full-width" type="submit"><svg class="icon"><use href="#i-plus"/></svg>Add to my plan</button></form></dialog>
+  <dialog id="about-dialog" class="dialog about-dialog"><div class="dialog-heading"><div><span class="eyebrow">A TWO-PERSON FRONTEND PROJECT</span><h2>Meet StudyFlow.</h2></div><button class="close-button" data-close="about-dialog" aria-label="Close project information">×</button></div><p>A simple workspace to help students organize study tasks, see their progress, and focus on one thing at a time.</p><div class="tech-tags"><span>HTML — structure</span><span>CSS — design</span><span>JavaScript — interaction</span></div><h3>Built to stay simple</h3><p>Tasks and completed focus sessions are saved in this browser using localStorage. No account or backend is required. Data does not sync across devices.</p><h3>Two-person presentation split</h3><p><strong>Member 1:</strong> explain the HTML structure, responsive CSS, and page layout.<br><strong>Member 2:</strong> demonstrate task management, DOM updates, localStorage, and the timer.</p><p class="form-hint">The first visit includes sample tasks. You can complete or remove them and add your own.</p></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden><span id="toast-text"></span><button id="undo-button" hidden>Undo</button></div>
+</body>
+</html>
