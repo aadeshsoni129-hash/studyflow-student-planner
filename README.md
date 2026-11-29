@@ -2,6 +2,8 @@
 
 A responsive frontend website that helps students organize study tasks, track subject progress, and use a focus timer. Built with **HTML, CSS, and vanilla JavaScript**. No frameworks, backend, API keys, or packages are required to run it.
 
+**[Open the live website](https://aadeshsoni129-hash.github.io/studyflow-student-planner/)** · **[Presentation and viva guide](PRESENTATION.md)**
+
 ## Run the website
 
 1. Download this repository as a ZIP and extract it.
